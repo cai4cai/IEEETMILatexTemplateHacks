@@ -33,6 +33,17 @@
   \hbox{\color@begingroup#1\color@endgroup}}
 \patchcmd\@makecaption{\hbox}{\fix@ieeecolor@hbox}{}{\FAILED}
 \patchcmd\@makecaption{\hbox}{\fix@ieeecolor@hbox}{}{\FAILED}
+\makeatother
+%
+
+% Fix header rule misplacement after upgrading to Tex Live 2025
+% See https://github.com/cai4cai/IEEETMILatexTemplateHacks/issues/2
+\makeatletter
+\IfFormatAtLeastTF{2024-06-01}{%
+\patchcmd{\@evenhead}{\\[-19pt]}{\\[-8pt]}{}{\FAILED}
+\patchcmd{\@oddhead}{\\[-19pt]}{\\[-8pt]}{}{\FAILED}
+}{}
+\makeatother
 %
 
 % Allow sufigures with the subcaption package
